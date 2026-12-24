@@ -406,6 +406,107 @@ def test_scheduled_outbox_and_browser_dry_run(tmp_path: Path) -> None:
     assert b_prev["status"] == "dry_run_preview"
 
 
+def test_browser_sync_preserves_media_only_messages(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg = tmp_path / "state"
+    vault = SlackVault(db_path=tmp_path / "vault" / "slack.db", config_dir=cfg)
+    browser = SlackBrowserController(vault=vault, config_dir=cfg)
+
+    class FakePage:
+        url = "https://app.slack.com/client/T_MEDIA/C_MEDIA"
+
+        def __init__(self) -> None:
+            self.cleared = 0
+            self.last_js = ""
+
+        def evaluate(self, js_code: str, *_args: object) -> dict[str, object]:
+            self.last_js = js_code
+            return {
+                "workspace_id": "T_MEDIA",
+                "workspace_name": "Media WS",
+                "channels": [{"id": "C_MEDIA", "name": "design-drops"}],
+                "active_channel": "design-drops",
+                "messages": [
+                    {
+                        "sender": "Alice",
+                        "body": "",
+                        "ts": "1700000300.000100",
+                        "attachments": [
+                            {
+                                "kind": "image",
+                                "name": "screenshot.png",
+                                "alt": "screenshot.png",
+                                "src": "https://files.slack.com/files-pri/T_MEDIA/screenshot.png",
+                                "url": "https://files.slack.com/files-pri/T_MEDIA/screenshot.png",
+                            }
+                        ],
+                    },
+                    {
+                        "sender": "Bob",
+                        "body": "",
+                        "ts": "1700000301.000200",
+                        "attachments": [
+                            {
+                                "kind": "file",
+                                "name": "architecture.pdf",
+                                "title": "architecture.pdf",
+                                "href": "https://files.slack.com/files-pri/T_MEDIA/architecture.pdf",
+                                "url": "https://files.slack.com/files-pri/T_MEDIA/architecture.pdf",
+                            }
+                        ],
+                    },
+                    {
+                        "sender": "Carol",
+                        "body": "",
+                        "ts": "1700000302.000300",
+                        "attachments": [
+                            {
+                                "kind": "audio",
+                                "name": "voice-clip",
+                                "aria_label": "Voice clip 0:12",
+                                "src": "https://files.slack.com/files-pri/T_MEDIA/voice.ogg",
+                                "url": "https://files.slack.com/files-pri/T_MEDIA/voice.ogg",
+                            }
+                        ],
+                    },
+                    {
+                        "sender": "Empty",
+                        "body": "",
+                        "ts": "1700000303.000400",
+                        "attachments": [],
+                    },
+                ],
+            }
+
+        def clear_indicator(self) -> None:
+            self.cleared += 1
+
+    fake_page = FakePage()
+    monkeypatch.setattr(
+        browser,
+        "_open_bridge_page",
+        lambda *_a, **_kw: (object(), fake_page, {"browser": "chrome", "profile": "Default", "opened_new": False}),
+    )
+
+    res = browser.sync_browser_workspace(limit=20)
+    assert res["status"] == "synced"
+    assert res["messages_synced"] == 3
+    assert fake_page.cleared == 1
+    assert "if (body || attachments.length > 0)" in fake_page.last_js
+
+    msgs = vault.get_messages("slack:T_MEDIA:design-drops")
+    assert len(msgs) == 3
+    by_ts = {m["external_ts"]: m for m in msgs}
+    assert by_ts["1700000300.000100"]["body"] == ""
+    assert by_ts["1700000300.000100"]["files"][0]["alt"] == "screenshot.png"
+    assert by_ts["1700000301.000200"]["files"][0]["title"] == "architecture.pdf"
+    assert by_ts["1700000302.000300"]["files"][0]["aria_label"] == "Voice clip 0:12"
+
+    files = vault.list_files(workspace_id="T_MEDIA")
+    assert len(files) == 3
+    assert {f["name"] for f in files} == {"screenshot.png", "architecture.pdf", "voice-clip"}
+    assert len(vault.search("screenshot.png")) >= 1
+
+
 def test_hosting_and_live_dashboard_endpoints(tmp_path: Path) -> None:
     cfg = tmp_path / "state"
     st = get_hosting_status(cfg)

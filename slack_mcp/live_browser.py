@@ -12,6 +12,7 @@ Follows Roshi's `twin-bridge-first.md`, `roshi-google-web-signin.md`, and `mcp-a
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -346,8 +347,43 @@ class SlackBrowserController:
                         const sender = senderEl ? (senderEl.innerText || '').trim() : 'Slack Member';
                         const body = bodyEl ? (bodyEl.innerText || '').trim() : '';
                         const ts = (timeEl && (timeEl.getAttribute('data-ts') || '')) || (el.getAttribute('data-item-key') || '');
-                        if (body) {
-                            out.messages.push({ sender, body, ts });
+                        const attachments = [];
+                        const seenAtt = new Set();
+                        const pushAtt = (kind, node, explicitUrl) => {
+                            if (!node) return;
+                            if (node.closest && node.closest('.c-avatar, [data-qa="member_avatar"], .c-message__sender, a.c-timestamp, .c-reaction, [data-qa="reaction"], .c-emoji')) return;
+                            const href = (node.getAttribute && node.getAttribute('href')) || '';
+                            const src = (node.getAttribute && node.getAttribute('src')) || node.currentSrc || '';
+                            const url = String(explicitUrl || href || src || '').trim();
+                            const alt = ((node.getAttribute && node.getAttribute('alt')) || '').trim();
+                            const title = ((node.getAttribute && node.getAttribute('title')) || '').trim();
+                            const ariaLabel = ((node.getAttribute && node.getAttribute('aria-label')) || '').trim();
+                            const text = (node.innerText || '').trim().slice(0, 140);
+                            const name = title || alt || ariaLabel || text || (url ? url.split('/').pop().split('?')[0] : '') || kind;
+                            if (!url && !alt && !title && !ariaLabel && !text) return;
+                            const key = `${kind}|${url}|${name}`;
+                            if (seenAtt.has(key)) return;
+                            seenAtt.add(key);
+                            attachments.push({ kind, name, title, alt, aria_label: ariaLabel, href, src, url });
+                        };
+                        el.querySelectorAll('[data-qa="file_attachment"], [data-qa="message_attachment"], [data-qa="image_file"], .c-message_kit__file, .c-file__container, .c-message_kit__attachments').forEach((n) => {
+                            const link = n.querySelector('a[href]');
+                            const media = n.querySelector('img[src], audio[src], video[src]');
+                            const u = (link && link.getAttribute('href')) || (media && media.getAttribute('src')) || '';
+                            pushAtt('file', n, u);
+                        });
+                        el.querySelectorAll('a[href*="files.slack.com"], a[download]').forEach((n) => pushAtt('file', n, n.getAttribute('href')));
+                        el.querySelectorAll('img[src]').forEach((n) => pushAtt('image', n, n.getAttribute('src')));
+                        el.querySelectorAll('audio, [data-qa*="audio"], [aria-label*="audio" i], [aria-label*="voice" i]').forEach((n) => {
+                            const srcNode = n.querySelector && n.querySelector('source');
+                            pushAtt('audio', n, (n.getAttribute && n.getAttribute('src')) || (srcNode && srcNode.getAttribute('src')) || '');
+                        });
+                        el.querySelectorAll('video, [data-qa*="video"]').forEach((n) => {
+                            const srcNode = n.querySelector && n.querySelector('source');
+                            pushAtt('video', n, (n.getAttribute && n.getAttribute('src')) || (srcNode && srcNode.getAttribute('src')) || '');
+                        });
+                        if (body || attachments.length > 0) {
+                            out.messages.push({ sender, body, ts, attachments });
                         }
                     }
                     return out;
@@ -372,16 +408,50 @@ class SlackBrowserController:
             msg_count = 0
             for m in scraped.get("messages") or []:
                 body = str(m.get("body") or "").strip()
-                if not body:
+                attachments = [
+                    a
+                    for a in (m.get("attachments") or [])
+                    if isinstance(a, dict)
+                    and any(
+                        str(a.get(k) or "").strip()
+                        for k in ("url", "href", "src", "name", "title", "alt", "aria_label")
+                    )
+                ]
+                if not body and not attachments:
                     continue
+                msg_ts = str(m.get("ts") or "")
                 self.vault.upsert_message(
                     channel_id=vchan["channel_id"],
                     workspace_id=wid,
-                    external_ts=str(m.get("ts") or ""),
+                    external_ts=msg_ts,
                     sender_name=str(m.get("sender") or "Slack Member"),
                     body=body,
+                    files=attachments,
                     source="twin_bridge",
                 )
+                for idx, att in enumerate(attachments):
+                    att_url = str(att.get("url") or att.get("href") or att.get("src") or "").strip()
+                    att_name = str(
+                        att.get("name")
+                        or att.get("title")
+                        or att.get("alt")
+                        or att.get("aria_label")
+                        or f"attachment_{idx}"
+                    ).strip()
+                    ext_fid = hashlib.sha256(
+                        f"{vchan['channel_id']}|{msg_ts}|{idx}|{att_url}|{att_name}".encode("utf-8")
+                    ).hexdigest()[:16]
+                    self.vault.upsert_file(
+                        workspace_id=wid,
+                        external_file_id=ext_fid,
+                        channel_id=vchan["channel_id"],
+                        message_ts=msg_ts,
+                        name=att_name,
+                        title=str(att.get("title") or att_name),
+                        filetype=str(att.get("kind") or "attachment"),
+                        url_private=att_url,
+                        metadata=att,
+                    )
                 msg_count += 1
 
             return {

@@ -759,7 +759,8 @@ class SlackVault:
         ts_val = str(external_ts or "").strip()
         iso_ts = sent_at or (slack_ts_to_iso(ts_val) if ts_val else _utc_now())
         now = _utc_now()
-        dedup_seed = f"{channel_id}|{ts_val or ''}|{sender_name}|{iso_ts}|{body}"
+        files_seed = json.dumps(files or [], sort_keys=True) if files else ""
+        dedup_seed = f"{channel_id}|{ts_val or ''}|{sender_name}|{iso_ts}|{body}|{files_seed}"
         mid = (
             f"{channel_id}:{ts_val}"
             if ts_val

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MCP Tools &amp; CLI — Roshi's Slack MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's Slack MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="modes.html">Connection Modes</a>
+    <a class="active" href="tools.html">MCP Tools &amp; CLI</a>
+    <a href="security.html">Privacy &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-slack-mcp">GitHub Repo ↗</a>
+  </div>
+</nav>
+<main class="wrap">
+  <h1>MCP Tools &amp; Standalone CLI Reference</h1>
+  <table>
+    <thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>slack_doctor</code></td><td>Vault stats, TWiN's Bridge, Socket Mode, privacy policy &amp; Roshi ecosystem diagnostics</td></tr>
+      <tr><td><code>connect_browser_session</code></td><td>Connect <code>app.slack.com</code> via TWiN's Bridge MV3 with explicit profile targeting</td></tr>
+      <tr><td><code>store_slack_credentials_tool</code> / <code>verify_slack_account</code></td><td>DPAPI/PBKDF2 encrypt &amp; verify <code>xoxb-</code>/<code>xoxp-</code>/<code>xapp-</code> tokens</td></tr>
+      <tr><td><code>store_slack_webhook</code> / <code>send_slack_webhook</code></td><td>Encrypt Incoming Webhook URLs and preview/deliver redacted payloads</td></tr>
+      <tr><td><code>sync_slack_workspace</code> / <code>manage_socket_mode</code></td><td>Sync channels, DMs, threads &amp; files or stream live Socket Mode events</td></tr>
+      <tr><td><code>search_slack_vault</code> / <code>list_channels</code> / <code>get_thread_replies</code></td><td>FTS5 full-text search and thread/file inspection with policy enforcement</td></tr>
+      <tr><td><code>send_slack_message</code> / <code>update_slack_message</code> / <code>delete_slack_message</code></td><td>Dry-run-gated messaging, edits &amp; deletions (<code>dry_run=True</code> default)</td></tr>
+      <tr><td><code>manage_slack_reaction</code> / <code>upload_slack_file</code> / <code>schedule_slack_message</code></td><td>Dry-run-gated reactions, file uploads, and scheduled outbox queue</td></tr>
+      <tr><td><code>import_slack_workspace_export</code> / <code>export_slack_archive</code></td><td>Ingest Slack Workspace ZIP exports or export SHA-256 verified bundles</td></tr>
+      <tr><td><code>manage_watch_rules</code> / <code>manage_privacy_policy</code></td><td>Keyword/regex/sender watch triggers &amp; local privacy rules</td></tr>
+      <tr><td><code>manage_hosting</code> / <code>open_dashboard</code></td><td>Local-Only / opt-in Intranet QR hosting on <code>https://roshi.slack.local/</code> (port <code>8822</code>)</td></tr>
+    </tbody>
+  </table>
+</main>
+<footer><a href="https://github.com/RIAEvangelist/roshi-slack-mcp">GitHub Repository</a> · Runs 100% locally.</footer>
+</body>
+</html>

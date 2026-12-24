@@ -1,0 +1,31 @@
+{
+  "name": "roshi-slack-mcp",
+  "displayName": "Roshi's Slack MCP",
+  "version": "0.1.0",
+  "description": "100% local-first Slack MCP (hybrid app.slack.com TWiN's Bridge Web session, xoxp-/xoxb- OAuth, Socket Mode, Incoming Webhooks, offline ZIP/JSON workspace export importer, watch rules, and SHA-256 SQLite FTS5 vault) with a dry-run-safe Studio dashboard.",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-slack-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-slack-mcp",
+  "logo": "assets/logo.png",
+  "daemon": {
+    "port": 8822,
+    "hostname": "roshi.slack.local",
+    "health_path": "/api/v1/health",
+    "auto_start": false,
+    "args": [
+      "-m",
+      "slack_mcp.cli",
+      "hosting",
+      "start"
+    ]
+  },
+  "suggestedPrompts": [
+    "Connect my app.slack.com workspace via TWiN's Bridge and check Slack MCP status",
+    "Import my Slack Workspace export ZIP into the local FTS5 vault and search recent thread decisions",
+    "Stage a dry-run preview of a Slack message in #engineering before sending",
+    "Open Roshi's Slack Studio dashboard at https://roshi.slack.local/ and review channels, threads, and watch rules"
+  ]
+}

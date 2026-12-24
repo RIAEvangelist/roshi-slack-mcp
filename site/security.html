@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy &amp; Safety — Roshi's Slack MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's Slack MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="modes.html">Connection Modes</a>
+    <a href="tools.html">MCP Tools &amp; CLI</a>
+    <a class="active" href="security.html">Privacy &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-slack-mcp">GitHub Repo ↗</a>
+  </div>
+</nav>
+<main class="wrap">
+  <h1>Privacy, Encryption &amp; Safety Invariants</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>Dry-Run Preview First</h3>
+      <p>Every outbound send, edit, deletion, reaction, upload, webhook, and scheduled send stages a dry-run preview first and requires <code>dry_run=False, confirm=True</code>.</p>
+    </div>
+    <div class="card">
+      <h3>CLI-Lockable Policy</h3>
+      <p>Run <code>roshi-slack-cli policy lock</code> or <code>read-only-on</code> so no AI agent can weaken ignore lists, redaction rules, or workspace scopes (<code>PolicyLockedError</code>).</p>
+    </div>
+    <div class="card">
+      <h3>DPAPI &amp; Zero-PII Storage</h3>
+      <p>All secrets and SQLite FTS5 data live strictly outside source repos under <code>TWiN/Roshi-MCP/slack/</code>, encrypted via Windows DPAPI or owner-only PBKDF2-HMAC-SHA256.</p>
+    </div>
+    <div class="card">
+      <h3>Smart App Control Safe</h3>
+      <p>Zero runtime PE <code>.exe</code> binary patching — runs native signed Python with safe console/AppUserModelID metadata and non-destructive SHA-256 chain-of-custody.</p>
+    </div>
+  </div>
+</main>
+<footer><a href="https://github.com/RIAEvangelist/roshi-slack-mcp">GitHub Repository</a> · Runs 100% locally.</footer>
+</body>
+</html>

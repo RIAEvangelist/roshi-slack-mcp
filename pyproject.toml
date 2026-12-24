@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roshi-slack-mcp"
+version = "0.1.0"
+description = "Roshi's Slack MCP — 100% local-first Slack integration (hybrid app.slack.com TWiN's Bridge Web session, xoxp-/xoxb- OAuth, Socket Mode, Incoming Webhooks, offline Workspace ZIP/JSON export importer, watch rules, and SHA-256 SQLite FTS5 vault) with a dry-run-safe Studio dashboard."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "RIAEvangelist (Roshi)", email = "flashevangelist@gmail.com" },
+]
+keywords = [
+    "slack",
+    "slack-mcp",
+    "socket-mode",
+    "webhooks",
+    "workspace-export",
+    "fts5",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "hermes",
+    "antigravity",
+    "claude",
+    "codex",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Chat",
+]
+dependencies = [
+    "mcp>=1.6.0",
+    "httpx>=0.27.0",
+    "playwright>=1.48.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://riaevangelist.github.io/roshi-slack-mcp/"
+Documentation = "https://riaevangelist.github.io/roshi-slack-mcp/"
+Repository = "https://github.com/RIAEvangelist/roshi-slack-mcp"
+Issues = "https://github.com/RIAEvangelist/roshi-slack-mcp/issues"
+
+[project.scripts]
+roshi-slack-server = "slack_mcp.server:main"
+roshi-slack-cli = "slack_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["slack_mcp*"]

@@ -1,0 +1,13 @@
+{
+  "name": "roshi-slack-mcp",
+  "version": "0.1.0",
+  "description": "100% local Slack MCP (hybrid app.slack.com TWiN's Bridge, OAuth/Socket Mode/Webhooks, offline ZIP importer, SHA-256 FTS5 vault).",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-slack-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-slack-mcp",
+  "license": "MIT",
+  "mcpServers": "./mcp.json"
+}

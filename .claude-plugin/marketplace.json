@@ -1,0 +1,15 @@
+{
+  "name": "roshi-slack-mcp",
+  "owner": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "plugins": [
+    {
+      "name": "roshi-slack-mcp",
+      "source": ".",
+      "description": "100% local Slack MCP (hybrid app.slack.com TWiN's Bridge, OAuth/Socket Mode/Webhooks, offline ZIP importer, SHA-256 FTS5 vault).",
+      "version": "0.1.0"
+    }
+  ]
+}

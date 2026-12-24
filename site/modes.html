@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Connection Modes — Roshi's Slack MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's Slack MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a class="active" href="modes.html">Connection Modes</a>
+    <a href="tools.html">MCP Tools &amp; CLI</a>
+    <a href="security.html">Privacy &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-slack-mcp">GitHub Repo ↗</a>
+  </div>
+</nav>
+<main class="wrap">
+  <h1>Hybrid Slack Connection Modes</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>1. TWiN's Bridge MV3 (app.slack.com)</h3>
+      <p>Attaches cleanly to your signed-in Chrome/Edge profile with zero remote-debugging prompts and Roshi's visual "Under Agent Control" tab indicator.</p>
+    </div>
+    <div class="card">
+      <h3>2. Official Slack API (xoxb- / xoxp-)</h3>
+      <p>Sync workspaces, public/private channels, DMs, MPIMs, thread replies, reactions, and files, or upload files via <code>files.getUploadURLExternal</code>.</p>
+    </div>
+    <div class="card">
+      <h3>3. Socket Mode (xapp-)</h3>
+      <p>Zero-dependency TLS WebSocket client connects via <code>apps.connections.open</code> to ingest live events and drive watch rules in real time.</p>
+    </div>
+    <div class="card">
+      <h3>4. Incoming Webhooks &amp; Offline Exports</h3>
+      <p>Encrypt Slack webhook URLs locally and import full Workspace Export <code>.zip</code> archives (<code>users.json</code>, <code>channels.json</code>, <code>groups.json</code>, <code>dms.json</code>, <code>mpims.json</code>).</p>
+    </div>
+  </div>
+</main>
+<footer><a href="https://github.com/RIAEvangelist/roshi-slack-mcp">GitHub Repository</a> · Runs 100% locally.</footer>
+</body>
+</html>

@@ -32,8 +32,24 @@ roshi-slack-cli doctor
 
 ## Documentation
 
-Browse the concise topic-focused docs in [`site/`](site/index.html) or online at [https://riaevangelist.github.io/roshi-slack-mcp/](https://riaevangelist.github.io/roshi-slack-mcp/).
+Browse the concise topic-focused docs in [`site/`](site/index.html) ([modes](site/modes.html), [tools](site/tools.html), [security](site/security.html)) or inspect the local Studio at `https://roshi.slack.local/`.
+
+## Accessibility & Internationalization (WAI-ARIA 1.2 + 10 Locales)
+
+Both the documentation site ([`site/i18n.js`](site/i18n.js)) and the local Slack Studio & Intranet sign-in experience ([`slack_mcp/dashboard.py`](slack_mcp/dashboard.py), [`slack_mcp/hosting.py`](slack_mcp/hosting.py), [`slack_mcp/lan_share.py`](slack_mcp/lan_share.py)) support standards-based accessibility and browser locale detection:
+
+- **WAI-ARIA 1.2 & Keyboard Ergonomics:** Semantic landmarks, skip-to-content navigation, accessible labels/live status regions, responsive mobile navigation, and keyboard focus management.
+- **10 Languages with RTL Support (`Intl.Locale`):** Browser auto-detection and switcher support for `en`, `es`, `fr`, `de`, `ja`, `ko`, `zh`, `ar` (RTL `dir="rtl"`), `pt`, and `hi`.
+
+## The Wizard Nexus & Roshi Ecosystem
+
+**Roshi's Slack MCP** (`v0.1.0`) is built by **RIAEvangelist (Roshi)** as part of **The Wizard Nexus (TWiN)** local-first AI & workspace evidence archive ecosystem:
+
+- **The Wizard Nexus:** [https://thewizardnexus.com/](https://thewizardnexus.com/) · **Technology & Architecture:** [https://thewizardnexus.com/technology.html](https://thewizardnexus.com/technology.html)
+- **Roshi MCP Environment & Storefront:** [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/)
+- **Companion TWiN Platforms:** **Redress** ([https://redress.thewizardnexus.com/](https://redress.thewizardnexus.com/)) · **Sentinel** ([https://sentinel.thewizardnexus.com/](https://sentinel.thewizardnexus.com/)) · **PreCrisis** ([https://precrisis.ai/](https://precrisis.ai/))
+- **Local Documentation Site Source:** [site/index.html](site/index.html) (`https://roshi.slack.local/` Studio)
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT License — see [LICENSE](LICENSE). Built by **RIAEvangelist (Roshi)**; commercial storefront & ecosystem information: [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/).
